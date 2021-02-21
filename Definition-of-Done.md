@@ -10,7 +10,8 @@ The reviewer must describe what has to be improved in case of a failed review.
 - All API endpoints need to have Swagger UI decorators (documentation) _link to how to use Swagger UI_
 - All of the Pull Request checks (Tests, Formatting, Linting etc) have to pass
 - Has to be approved by at least one team member _(package-lock.json does not have to be reviewed)_
-- The code does not have any bugs, performance issues and bad practises that the reviewer can spot.
+- The code does not have any bugs, performance issues or bad practises that the reviewer can spot.
 
 In case of failing one of the requirements, the Pull Request will not be merged.\
-The reviewer should comment on any changes they require directly in the issue (not in private chat)
+The reviewer should comment on any changes they require directly in the Pull request (not in private chat).\
+Whenever possible, the reviewer should mark the exact code that requires changing by using the [suggestion block](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/commenting-on-a-pull-request)
