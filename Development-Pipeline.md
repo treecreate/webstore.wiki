@@ -1,0 +1,87 @@
+# Development pipeline
+How to implement a task using Github issues, branches and pull requests
+
+<!-- TABLE OF CONTENTS -->
+## Table of Contents
+
+* [Task management](#task-management)
+* [Milestones](#milestones)
+* [Where development begins](#where-development-begins)
+* [Branches](#branches)
+* [Pull request](#pull-request)
+  * [Creating a Pull Request](#pull-Request-Checks)
+  * [Pull Request Checks](#pull-request-checks)
+  * [Out of Date](#out-of-date)
+  * [Merge Conflicts](#merge-conflicts)
+* [Reviewing changes](#request-review)
+  * [Request review](#request-review)
+  * [How to review](#how-to-review)
+* [Merging the Pull Request](#merging-the-pull-request)
+___
+
+### Task management
+Task management is done with a combination of GitHub and ClickUp. From the developers' point of view, only Github is utilized.
+
+### Milestones
+ClickUp contains a long-range project roadmap broken into milestones, as well as project management tasks not related to code.\
+The milestones contain a set of tasks related to achieving a specific goal or state in the development progress.\
+Relevant (currently active) milestones are also present in Github, with the tasks defined as issues, and assigned to a given milestone.
+
+### Where development begins
+From the Developers' point of view, the development process begins with the [issues tab](https://github.com/treecreate/webstore/issues) / [project tab](https://github.com/treecreate/webstore/projects/1). They contain a list of issues that are to be currently worked on.\
+Each issue has a developer assigned to it (during a meeting).\
+When the developer starts working on an issue, they move it to the **In Progress** column in the project.
+
+### Branches
+The next step is to branch out from the development branch.\
+The branch name has the following syntax: `type/#issueId-fullIssueName`.\
+For example, an issue `Add License information to readme` with an id of `7`, and a label of `docs`, would be worked on in a branch named `docs/#7-add-license-information-to-readme`.\
+If more than one label is present, the label with the highest impact is chosen _(feature>fix>chore>perf>refactor>test>docs>style)_\
+If the issue name is too long (above 50), the developer should shorten it while keeping it verbose
+
+### Pull request
+Once the developer deems the issue ready for review, they create a pull request.\
+Pull requests' name should match the issue name, with the branch type represented.\
+For example, the previously mentioned issue would have a pull request named `docs: ✏️ Add License information to readme`.\
+The Description contains information about what has been implemented and how it affects the project. Related issues should be mentioned.\
+At the bottom of the description, a `Closes #` keyword has to be added. For example, for issue #7, the description would say
+```md
+✅ Closes: #7
+``` 
+The Developer is to assign themselves to the PR, add labels, mark the project and milestone
+
+### Pull Request Checks
+When a Pull request is created, a series of checks are run (also known as Github Actions). They test the project, validate the formatting etc. All checks must be successful in order to continue.
+
+### Out of Date
+If the branch happens to be out of date to development, it will be stated below the checks.
+![Pull request Out of Date](https://user-images.githubusercontent.com/6311784/38159810-cd0f73b8-34b0-11e8-928c-0ffad49b10f6.png)\
+The developer must update the branch before continuing. This can be done by either clicking the `update branch` button or manually merging development into their branch.
+
+### Merge Conflicts
+If merging the branch with development would cause merge conflicts, it will be stated under the checks.
+![Merge Conflict](https://i.stack.imgur.com/iy0GI.png)\
+The conflict has to be resolved before continuing. This can be done [in the browser](https://github.blog/2016-12-12-resolve-simple-merge-conflicts-on-github/) or by manually merging development into your branch and resolving the conflict via your preferred tool
+
+### Request review
+Once the checks have passed, the branch is up-to-date, and the merge conflicts are gone, the pull request is ready for a review.\
+This is done by selecting a reviewer in the Pull request sidebar. The reviewer will receive a notification and be able to look through the code.
+
+### How to review
+The reviewer should go through the changes and ensure that the code is okay, there are no typos and it follows the best practices.\
+If any changes are needed, they should be [commented and requested](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/reviewing-proposed-changes-in-a-pull-request#starting-a-review).\
+If changes are requested, the developer has to resolve them (either implement them or discuss them with the reviewer and cancel them) before the Pull Request can be merged.\
+Once the requested changes are resolved, the developer hs to re-request a review, which may introduce new changes. This cycle continues until the pullr request is approved by the reviewer(s).
+
+### Merging the Pull Request
+Once the review is finished and the pull request is approved, the Pull request status changes to green and an option to merge gets enabled\
+![Pull Request Ready for merge](https://user-images.githubusercontent.com/22862227/108643709-03b01380-74ac-11eb-9c6d-037207e10466.png)\
+
+The reviewer can merge the pull request by clicking the `merge` button. Github will fill out the title and description will the branch name and Pull Request name, and they don't need to be modified.\
+![Pull Request Merge Description](https://user-images.githubusercontent.com/22862227/108643710-04e14080-74ac-11eb-8b73-0c43892e1394.png)
+
+If there are multiple reviewers, the last one to approve the changes should perform the merge.
+
+Once confirm merge button is clicked, the Pull Request will get merged and change its status.\
+It will also automatically close the related issue and both the issue and the pull request to the **Done** column in the [Project](https://github.com/treecreate/webstore/projects/1)\
+This marks the end of work on a given issue. If any problems related to it arise, a new issue has to be created and the cycle begins again.
