@@ -7,7 +7,7 @@ The reviewer must describe what has to be improved in case of a failed review.
 - All functionality needs to have End-to-End (e2e) tests
 - All internal logic needs to have unit/integration tests
 - All Database models need to have an Entity-relationship diagram
-- All API endpoints need to have Swagger UI decorators (documentation) _link to how to use Swagger UI_
+- All API endpoints need to have Swagger UI decorators (documentation) [_link to how to use Swagger UI_](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 - All of the Pull Request checks (Tests, Formatting, Linting etc) have to pass
 - Has to be approved by at least one team member _(package-lock.json does not have to be reviewed)_
 - The code does not have any bugs, performance issues or bad practises that the reviewer can spot
