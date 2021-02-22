@@ -9,7 +9,7 @@ How to implement a task using Github issues, branches and pull requests
 * [Where development begins](#where-development-begins)
 * [Branches](#branches)
 * [Pull request](#pull-request)
-  * [Creating a Pull Request](#pull-Request-Checks)
+  * [Creating a Pull Request](#pull-request)
   * [Pull Request Checks](#pull-request-checks)
   * [Out of Date](#out-of-date)
   * [Merge Conflicts](#merge-conflicts)
