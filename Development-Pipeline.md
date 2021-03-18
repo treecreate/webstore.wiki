@@ -41,8 +41,8 @@ If the issue name is too long (above 50), the developer should shorten it while 
 
 ### Pull request
 Once the developer deems the issue ready for review, they create a pull request.\
-Pull requests' name should match the issue name, with the branch type represented.\
-For example, the previously mentioned issue would have a pull request named `docs: ✏️ Add License information to readme`.\
+Pull requests' name gets auto generated, and can remain unchanged unless the branch name was incorrect.\
+For example, the previously mentioned issue would have a pull request named `Feat:/#7 Add License information to readme`.\
 The Description contains information about what has been implemented and how it affects the project. Related issues should be mentioned.\
 At the bottom of the description, a `Closes #` keyword has to be added. For example, for issue #7, the description would say
 ```md
