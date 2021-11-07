@@ -20,21 +20,26 @@ How to implement a task using Github issues, branches and pull requests
 ___
 
 ### Task management
-Task management is done with a combination of GitHub and ClickUp. From the developers' point of view, only Github is utilized.
+Task management is done with a combination of GitHub and Jira, where Github is used for pull requests and technical aspect of the task, while Jira is used to define the requirements and associated information like time estimates.
 
-### Milestones
-ClickUp contains a long-range project roadmap broken into milestones, as well as project management tasks not related to code.\
-The milestones contain a set of tasks related to achieving a specific goal or state in the development progress.\
-Relevant (currently active) milestones are also present in Github, with the tasks defined as issues, and assigned to a given milestone.
+### Milestones vs Epics
+The tasks are split into epics based on the common functionality requirements. The epics are defined and managed via Jira, and do not have a representation in Github.
+
+The existing milestones in Github are a part of a legacy task management system and can be ignored for new tasks.
+The new system has become active as of 08/11/2021.
+  > You can view the wiki history to see the legacy development pipeline
 
 ### Where development begins
-From the Developers' point of view, the development process begins with the [issues tab](https://github.com/treecreate/webstore/issues) / [project tab](https://github.com/treecreate/webstore/projects/1). They contain a list of issues that are to be currently worked on.\
-Each issue has a developer assigned to it (during a meeting).\
-When the developer starts working on an issue, they move it to the **In Progress** column in the project.
+From the Developers' point of view, the development process begins with the Sprint backlog column in [Jira](https://treecreate.atlassian.net/jira/software/c/projects/TC/boards/1). It contains a list of issues that are supposed to be worked on.
+Each issue has a time estimate and a list of requirements.\
+When a developer starts working on an issue, they get assigned to it and the issue gets moved to the in-progress column.\
+After the developer starts working on an issue, they move it to the **In Progress** column in the project.\
+Once the asignee deems the issue ready for review, they mark the pull request as ready for review (they can make a draft PR during development) and request a review.
+  > The time estimation and issue assigment happen during sprint planning, and daily standup respecitvely
 
 ### Branches
-The next step is to branch out from the development branch.\
-The branch name has the following syntax: `type/#issueId-fullIssueName`.\
+Each issue has its own dedicated branch that is based on development. The base may differ if issue requires functionality from a different branch.\
+The branch name has the following syntax: `type/#jiraIssueId-fullIssueName`.\
 For example, an issue `Add License information to readme` with an id of `7`, and a label of `docs`, would be worked on in a branch named `docs/#7-add-license-information-to-readme`.\
 If more than one label is present, the label with the highest impact is chosen _(feature>fix>chore>perf>refactor>test>docs>style)_\
 If the issue name is too long (above 50), the developer should shorten it while keeping it verbose
@@ -42,13 +47,14 @@ If the issue name is too long (above 50), the developer should shorten it while 
 ### Pull request
 Once the developer deems the issue ready for review, they create a pull request.\
 Pull requests' name gets auto generated, and can remain unchanged unless the branch name was incorrect.\
-For example, the previously mentioned issue would have a pull request named `Feat:/#7 Add License information to readme`.\
+For example, the previously mentioned issue would have a pull request named `Feat:/#TC-7 Add License information to readme`.\
 The Description contains information about what has been implemented and how it affects the project. Related issues should be mentioned.\
-At the bottom of the description, a `Closes #` keyword has to be added. For example, for issue #7, the description would say
+At the bottom of the description, a `Closes #` keyword has to be added. For example, for issue #TC-7, the description would say
 ```md
-✅ Closes: #7
+✅ Closes: #TC-7
 ``` 
-The Developer is to assign themselves to the PR, add labels, mark the project and milestone
+The Developer is to assign themselves to the PR and fill out the description with information about the implemented changes.
+  > TODO: Modify requuirement regarding IDs depending on how we decide the issue replication between Jira nad Github should function
 
 ### Pull Request Checks
 When a Pull request is created, a series of checks are run (also known as Github Actions). They test the project, validate the formatting etc. All checks must be successful in order to continue.
@@ -83,5 +89,5 @@ The reviewer can merge the pull request by clicking the `merge` button. Github w
 If there are multiple reviewers, the last one to approve the changes should perform the merge.
 
 Once confirm merge button is clicked, the Pull Request will get merged and change its status.\
-It will also automatically close the related issue and both the issue and the pull request to the **Done** column in the [Project](https://github.com/treecreate/webstore/projects/1)\
+It will also automatically close the related issue and both the issue and the pull request to the **Done** column in Jira.\
 This marks the end of work on a given issue. If any problems related to it arise, a new issue has to be created and the cycle begins again.
